@@ -1,0 +1,1894 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تراكماتي | Tarakumati - Google Sites Ready</title>
+    <!-- Google Fonts: Tajawal (Arabic) & Inter (English) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        arabic: ['Tajawal', 'sans-serif'],
+                        english: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#fff7ed',
+                            100: '#ffedd5',
+                            200: '#fed7aa',
+                            300: '#fdba74',
+                            400: '#fb923c',
+                            500: '#f97316',
+                            600: '#ea580c',
+                            700: '#c2410c',
+                            800: '#9a3412',
+                            900: '#7c2d12',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        html, body {
+            margin: 0;
+            padding: 0;
+            background-color: #fff7ed;
+            color: #0f172a;
+            min-height: 100%;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+        html[lang="ar"] body { font-family: 'Tajawal', sans-serif; }
+        html[lang="en"] body { font-family: 'Inter', sans-serif; }
+
+        /* Smooth custom scrollbar for iframe friendliness */
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: #fff7ed; }
+        ::-webkit-scrollbar-thumb { background: #fdba74; border-radius: 9999px; }
+        ::-webkit-scrollbar-thumb:hover { background: #f97316; }
+
+        /* Expired ("تطفى المادة") visual state */
+        .expired-card {
+            opacity: 0.62;
+            filter: grayscale(70%);
+            transition: opacity 0.25s ease, filter 0.25s ease;
+        }
+        .expired-card:hover {
+            opacity: 0.85;
+            filter: grayscale(35%);
+        }
+
+        /* Active filter tab */
+        .tab-active {
+            background: linear-gradient(135deg, #f97316, #ea580c);
+            color: #ffffff;
+            box-shadow: 0 4px 12px rgba(249, 115, 22, 0.28);
+        }
+
+        /* View transition */
+        .view-fade {
+            animation: fadeUp 0.28s ease-out;
+        }
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Subtle pulse for urgency */
+        @keyframes softPulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.7; transform: scale(1.06); }
+        }
+        .animate-soft-pulse {
+            animation: softPulse 2s ease-in-out infinite;
+        }
+
+        /* 3D Interactive Calendar Perspective */
+        .cal-3d-scene {
+            perspective: 1100px;
+        }
+        .cal-3d-board {
+            transform-style: preserve-3d;
+            transition: transform 0.16s ease-out;
+            will-change: transform;
+        }
+        .cal-3d-cell {
+            transform-style: preserve-3d;
+            transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease;
+        }
+        .cal-3d-exam {
+            transform: translateZ(16px);
+            box-shadow: 0 10px 20px -6px rgba(234, 88, 12, 0.35);
+        }
+        .cal-3d-exam:hover {
+            transform: translateZ(28px) scale(1.05);
+            box-shadow: 0 16px 28px -8px rgba(234, 88, 12, 0.45);
+        }
+        .cal-detail-pop {
+            animation: popIn 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        @keyframes popIn {
+            from { opacity: 0; transform: scale(0.95) translateY(8px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col bg-gradient-to-b from-brand-50 via-white to-orange-50/60 text-slate-800">
+
+    <!-- ==================== 1. WELCOME / ONBOARDING SCREEN ==================== -->
+    <section id="view-welcome" class="min-h-screen flex items-center justify-center p-4 sm:p-6">
+        <div class="w-full max-w-md bg-white rounded-[2rem] p-7 sm:p-9 shadow-xl shadow-brand-500/10 border border-orange-100 text-center space-y-6 view-fade">
+            <!-- Language Selector -->
+            <div class="flex justify-center">
+                <div class="inline-flex items-center gap-1 bg-orange-50 p-1 rounded-2xl border border-orange-100">
+                    <button type="button" id="w-lang-ar" onclick="setLanguage('ar')" class="px-4 py-1.5 rounded-xl text-xs font-extrabold transition-all bg-brand-500 text-white shadow-sm">
+                        العربية
+                    </button>
+                    <button type="button" id="w-lang-en" onclick="setLanguage('en')" class="px-4 py-1.5 rounded-xl text-xs font-extrabold transition-all text-slate-600 hover:text-brand-600">
+                        English
+                    </button>
+                </div>
+            </div>
+
+            <!-- App Emblem -->
+            <div class="w-20 h-20 mx-auto rounded-3xl bg-gradient-to-br from-brand-500 to-brand-600 flex items-center justify-center text-white shadow-lg shadow-brand-500/30">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-10 h-10" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+            </div>
+
+            <div class="space-y-2">
+                <h1 id="w-title" class="text-3xl font-black text-slate-900">تراكماتي</h1>
+                <p id="w-subtitle" class="text-sm sm:text-base text-slate-500 font-medium leading-relaxed">
+                    أدخل اسمك لتخصيص لوحة متابعة المحاضرات والامتحانات.
+                </p>
+            </div>
+
+            <!-- Name Form -->
+            <form id="welcome-form" class="space-y-4">
+                <div id="w-input-wrap" class="text-right">
+                    <label id="w-name-label" for="w-name-input" class="block text-xs font-bold text-slate-600 mb-1.5 mx-1">اسم الطالب</label>
+                    <input
+                        id="w-name-input"
+                        type="text"
+                        required
+                        maxlength="40"
+                        placeholder="مثال: د. أحمد علي"
+                        class="w-full px-4 py-3.5 rounded-2xl border border-orange-200 bg-orange-50/40 focus:bg-white focus:border-brand-500 focus:ring-4 focus:ring-brand-500/15 outline-none text-slate-900 font-bold text-base transition-all"
+                    />
+                </div>
+                <button id="w-submit-btn" type="submit" class="w-full bg-gradient-to-l from-brand-600 to-brand-500 hover:from-brand-700 hover:to-brand-600 text-white font-extrabold text-base py-3.5 px-6 rounded-2xl shadow-lg shadow-brand-500/25 transition-all active:scale-[0.98]">
+                    ابدأ الدراسة الآن
+                </button>
+            </form>
+
+            <!-- Attribution -->
+            <div class="pt-5 border-t border-orange-100 flex flex-col items-center gap-2.5">
+                <p id="w-credit" class="text-xs font-bold text-slate-500">هذا العمل مقدم من سلسلة قنوات الموست</p>
+                <a
+                    href="https://t.me/almost_58"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex items-center gap-2 bg-brand-50 hover:bg-brand-100 text-brand-700 border border-brand-200 font-extrabold text-xs px-4 py-2 rounded-xl shadow-sm transition-all hover:-translate-y-0.5 active:scale-95"
+                >
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
+                    </svg>
+                    <span id="w-tg-btn">انضم إلى قناة الموست</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 2. MAIN APP WRAPPER ==================== -->
+    <div id="app-shell" class="hidden flex-col min-h-screen">
+        <!-- Sticky Top Header Bar -->
+        <header class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-orange-100 shadow-sm">
+            <div class="max-w-6xl mx-auto px-3 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-2.5">
+                <!-- Brand + Personalized Greeting -->
+                <div class="flex items-center gap-2.5 min-w-0">
+                    <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-brand-500 to-brand-600 flex items-center justify-center text-white shadow-md shadow-brand-500/20 shrink-0">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                        </svg>
+                    </div>
+                    <div class="min-w-0">
+                        <div class="flex items-center gap-1.5">
+                            <h1 id="h-brand" class="text-base sm:text-xl font-black text-slate-900 leading-none truncate">تراكماتي</h1>
+                            <button id="h-edit-btn" type="button" onclick="openEditNameModal()" title="تعديل الاسم" class="text-slate-400 hover:text-brand-600 p-1 rounded-lg hover:bg-orange-50 transition-colors shrink-0">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" />
+                                </svg>
+                            </button>
+                        </div>
+                        <p class="text-[11px] sm:text-xs font-bold text-slate-500 mt-0.5 truncate">
+                            <span id="h-greeting-prefix">أهلاً،</span>
+                            <span id="h-student-name" class="text-brand-600 font-extrabold">الطالب</span>
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Header Controls: 1-Min Urgent Timer Pill, 3D Calendar Button, Language Toggle -->
+                <div class="flex items-center gap-1.5 sm:gap-2 shrink-0 flex-wrap justify-end">
+                    <span id="h-storage-badge" class="hidden md:inline-flex items-center gap-1 text-[10px] font-extrabold px-2.5 py-1.5 rounded-xl border bg-orange-50 text-brand-700 border-orange-200">
+                        <span id="h-storage-dot" class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+                        <span id="h-storage-text">حفظ نشط</span>
+                    </span>
+
+                    <button
+                        type="button"
+                        onclick="openBackupModal()"
+                        title="حفظ / استعادة التقدم"
+                        class="inline-flex items-center gap-1 bg-white hover:bg-orange-50 text-slate-700 hover:text-brand-700 border border-orange-200 font-extrabold text-xs px-2.5 sm:px-3 py-2 rounded-xl transition-all active:scale-95 shadow-sm"
+                    >
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 shrink-0 text-brand-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M8 7H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-3m-1 4l-3 3m0 0l-3-3m3 3V4" />
+                        </svg>
+                        <span id="h-backup-label" class="hidden md:inline">نسخ / استعادة</span>
+                    </button>
+
+                    <button
+                        id="h-urgent-pill"
+                        type="button"
+                        onclick="handleUrgentPillClick()"
+                        class="inline-flex items-center gap-1.5 bg-red-50 hover:bg-red-100 text-red-600 border border-red-200 font-extrabold text-xs px-3 py-2 rounded-xl transition-all active:scale-95 shadow-sm"
+                    >
+                        <span class="relative flex h-2 w-2 shrink-0">
+                            <span id="h-urgent-ping" class="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-500 opacity-75"></span>
+                            <span id="h-urgent-dot" class="relative inline-flex rounded-full h-2 w-2 bg-red-600"></span>
+                        </span>
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" />
+                        </svg>
+                        <span id="h-urgent-timer" class="font-mono tracking-tight">01:00</span>
+                    </button>
+
+                    <button
+                        type="button"
+                        onclick="openCalendarModal()"
+                        class="inline-flex items-center gap-1.5 bg-gradient-to-l from-brand-600 to-brand-500 hover:from-brand-700 hover:to-brand-600 text-white font-extrabold text-xs sm:text-sm px-3 sm:px-4 py-2 rounded-xl shadow-md shadow-brand-500/20 transition-all active:scale-95"
+                    >
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                        </svg>
+                        <span id="h-cal-label" class="hidden sm:inline">جدول الامتحانات (3D)</span>
+                        <span class="sm:hidden">3D</span>
+                    </button>
+
+                    <button
+                        id="h-lang-btn"
+                        type="button"
+                        onclick="toggleLanguage()"
+                        class="inline-flex items-center justify-center bg-slate-100 hover:bg-orange-50 text-slate-700 hover:text-brand-700 border border-slate-200 hover:border-brand-200 font-extrabold text-xs px-3 py-2 rounded-xl transition-all active:scale-95"
+                    >
+                        EN
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Dashboard Content -->
+        <main class="flex-1 max-w-6xl w-full mx-auto px-3 sm:px-6 py-5 sm:py-8 space-y-6 view-fade">
+            <!-- Stats Overview Grid -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+                <!-- Overall Progress Ring Card -->
+                <div class="lg:col-span-5 bg-white rounded-3xl p-5 sm:p-6 border border-orange-100 shadow-sm flex items-center justify-between gap-4">
+                    <div class="space-y-2 flex-1 min-w-0">
+                        <span id="lbl-overall" class="inline-flex items-center text-xs font-bold text-brand-700 bg-brand-50 px-2.5 py-1 rounded-full">الإنجاز الكلي</span>
+                        <div class="flex items-baseline gap-2 flex-wrap">
+                            <span id="stat-percent" class="text-3xl sm:text-4xl font-black text-slate-900">0%</span>
+                            <span id="stat-fraction" class="text-xs sm:text-sm font-semibold text-slate-500">(0 / 0)</span>
+                        </div>
+                        <div class="w-full h-3 bg-orange-50 rounded-full overflow-hidden">
+                            <div id="stat-bar" class="h-full bg-gradient-to-l from-brand-600 to-brand-400 rounded-full transition-all duration-500" style="width: 0%;"></div>
+                        </div>
+                        <div class="flex items-center gap-3 text-[11px] sm:text-xs font-bold text-slate-500 pt-1">
+                            <span><span id="lbl-completed">المكتملة:</span> <strong id="stat-completed" class="text-emerald-600">0</strong></span>
+                            <span>•</span>
+                            <span><span id="lbl-remaining">المتبقية:</span> <strong id="stat-remaining" class="text-brand-600">0</strong></span>
+                        </div>
+                    </div>
+                    <div class="relative w-24 h-24 shrink-0">
+                        <svg class="w-full h-full -rotate-90" viewBox="0 0 100 100">
+                            <circle class="text-orange-100" stroke-width="10" stroke="currentColor" fill="transparent" r="40" cx="50" cy="50" />
+                            <circle id="stat-ring" class="text-brand-500 transition-all duration-500" stroke-width="10" stroke-dasharray="251.2" stroke-dashoffset="251.2" stroke-linecap="round" stroke="currentColor" fill="transparent" r="40" cx="50" cy="50" />
+                        </svg>
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <span id="stat-ring-text" class="text-sm font-black text-brand-600">0%</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Closest Upcoming Exam Highlight Card -->
+                <div class="lg:col-span-7 bg-gradient-to-br from-brand-500 via-brand-600 to-orange-700 rounded-3xl p-5 sm:p-6 text-white shadow-lg shadow-brand-500/20 flex flex-col justify-between gap-4 relative overflow-hidden">
+                    <div class="absolute -left-10 -top-10 w-40 h-40 bg-white/10 rounded-full blur-2xl pointer-events-none"></div>
+                    <div class="flex flex-wrap items-start justify-between gap-2 relative z-10">
+                        <div>
+                            <span class="inline-flex items-center gap-1.5 text-xs font-bold bg-white/20 backdrop-blur-sm px-3 py-1 rounded-full mb-2">
+                                <span class="w-2 h-2 rounded-full bg-white animate-soft-pulse"></span>
+                                <span id="lbl-next-exam">أقرب امتحان قادم</span>
+                            </span>
+                            <h2 id="next-exam-title" class="text-xl sm:text-2xl font-black">--</h2>
+                            <p id="next-exam-date" class="text-xs sm:text-sm text-orange-100 mt-0.5 font-medium">--</p>
+                        </div>
+                        <span id="next-exam-badge" class="bg-white text-brand-600 text-xs font-extrabold px-3 py-1.5 rounded-xl shadow-sm">--</span>
+                    </div>
+                    <div class="grid grid-cols-4 gap-2 sm:gap-3 relative z-10">
+                        <div class="bg-white/15 backdrop-blur-sm rounded-2xl p-2.5 sm:p-3 text-center border border-white/15">
+                            <div id="next-d" class="text-2xl sm:text-3xl font-black leading-none">00</div>
+                            <div id="u-days" class="text-[11px] sm:text-xs text-orange-100 mt-1 font-medium">يوم</div>
+                        </div>
+                        <div class="bg-white/15 backdrop-blur-sm rounded-2xl p-2.5 sm:p-3 text-center border border-white/15">
+                            <div id="next-h" class="text-2xl sm:text-3xl font-black leading-none">00</div>
+                            <div id="u-hours" class="text-[11px] sm:text-xs text-orange-100 mt-1 font-medium">ساعة</div>
+                        </div>
+                        <div class="bg-white/15 backdrop-blur-sm rounded-2xl p-2.5 sm:p-3 text-center border border-white/15">
+                            <div id="next-m" class="text-2xl sm:text-3xl font-black leading-none">00</div>
+                            <div id="u-mins" class="text-[11px] sm:text-xs text-orange-100 mt-1 font-medium">دقيقة</div>
+                        </div>
+                        <div class="bg-white/15 backdrop-blur-sm rounded-2xl p-2.5 sm:p-3 text-center border border-white/15">
+                            <div id="next-s" class="text-2xl sm:text-3xl font-black leading-none">00</div>
+                            <div id="u-secs" class="text-[11px] sm:text-xs text-orange-100 mt-1 font-medium">ثانية</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Filter Bar -->
+            <div class="flex flex-wrap items-center justify-between gap-3">
+                <div class="flex items-center gap-1.5 bg-white p-1.5 rounded-2xl border border-orange-100 shadow-sm w-full sm:w-auto">
+                    <button type="button" data-filter="all" id="flt-all" class="filter-btn tab-active flex-1 sm:flex-none px-5 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all">الكل</button>
+                    <button type="button" data-filter="theoretical" id="flt-theo" class="filter-btn text-slate-600 hover:bg-orange-50 flex-1 sm:flex-none px-5 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all">نظري</button>
+                    <button type="button" data-filter="practical" id="flt-prac" class="filter-btn text-slate-600 hover:bg-orange-50 flex-1 sm:flex-none px-5 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all">عملي</button>
+                </div>
+                <div class="flex items-center gap-3">
+                    <span id="lbl-hint" class="text-xs text-slate-500 font-medium hidden sm:inline">اضغط على أي مادة لعرض المحاضرات</span>
+                    <button type="button" onclick="openResetModal()" id="btn-reset" class="text-xs font-bold text-slate-400 hover:text-red-600 transition-colors">تصفير العلامات</button>
+                </div>
+            </div>
+
+            <!-- Subjects List Container -->
+            <div id="exams-list" class="space-y-4">
+                <!-- Populated dynamically -->
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="bg-white border-t border-orange-100 py-5 mt-8">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-center gap-3 text-center">
+                <span id="f-credit" class="text-xs font-bold text-slate-600">هذا العمل مقدم من سلسلة قنوات الموست</span>
+                <a
+                    href="https://t.me/almost_58"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex items-center gap-2 bg-gradient-to-l from-brand-600 to-brand-500 hover:from-brand-700 hover:to-brand-600 text-white font-extrabold text-xs px-4 py-2 rounded-xl shadow-md shadow-brand-500/20 transition-all hover:-translate-y-0.5 active:scale-95"
+                >
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
+                    </svg>
+                    <span id="f-tg-btn">انضم إلى قناة الموست</span>
+                </a>
+            </div>
+        </footer>
+    </div>
+
+    <!-- ==================== 3. INTERACTIVE 3D CALENDAR MODAL ==================== -->
+    <div id="modal-calendar" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/65 backdrop-blur-sm p-4 overflow-y-auto">
+        <div class="bg-white rounded-[2rem] max-w-5xl w-full p-5 sm:p-7 shadow-2xl border border-orange-100 my-auto space-y-5 cal-detail-pop">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+                <div>
+                    <h2 id="cal-modal-title" class="text-xl sm:text-2xl font-black text-slate-900">جدول الامتحانات التفاعلي (3D)</h2>
+                    <p id="cal-modal-hint" class="text-xs text-slate-500 font-medium mt-0.5">حرّك الماوس فوق التقويم أو اضغط على أي يوم امتحان</p>
+                </div>
+                <div class="flex items-center gap-2">
+                    <div class="flex items-center gap-1 bg-orange-50 p-1 rounded-xl border border-orange-100">
+                        <button type="button" id="cal-btn-dec" onclick="switchCalMonth(11, 2026)" class="tab-active px-3 py-1.5 rounded-lg text-xs font-extrabold transition-all">ديسمبر 2026</button>
+                        <button type="button" id="cal-btn-jan" onclick="switchCalMonth(0, 2027)" class="text-slate-600 hover:text-brand-600 px-3 py-1.5 rounded-lg text-xs font-extrabold transition-all">يناير 2027</button>
+                    </div>
+                    <button type="button" onclick="closeCalendarModal()" class="w-9 h-9 rounded-xl bg-slate-100 hover:bg-red-50 text-slate-600 hover:text-red-600 flex items-center justify-center font-black text-lg transition-colors">×</button>
+                </div>
+            </div>
+
+            <!-- Legend -->
+            <div class="flex flex-wrap items-center gap-4 text-xs font-bold text-slate-600 bg-orange-50/70 px-4 py-2.5 rounded-2xl border border-orange-100">
+                <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm bg-brand-500 inline-block"></span><span id="cal-leg-theo">امتحان نظري</span></span>
+                <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm bg-orange-700 inline-block"></span><span id="cal-leg-prac">امتحان عملي</span></span>
+                <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm border-2 border-brand-500 bg-white inline-block"></span><span id="cal-leg-today">اليوم (17 ديسمبر)</span></span>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+                <!-- 3D Tilt Calendar Board -->
+                <div class="lg:col-span-8 cal-3d-scene">
+                    <div id="cal-3d-board" class="cal-3d-board bg-gradient-to-br from-white to-orange-50/40 rounded-3xl p-4 sm:p-5 border border-orange-100 shadow-lg shadow-brand-500/10">
+                        <div id="cal-month-heading" class="text-base sm:text-lg font-black text-slate-900 mb-3">ديسمبر 2026</div>
+                        <div id="cal-weekdays" class="grid grid-cols-7 gap-1.5 text-center text-[11px] font-extrabold text-slate-400 mb-2"></div>
+                        <div id="cal-days-grid" class="grid grid-cols-7 gap-1.5 sm:gap-2" style="transform-style: preserve-3d;"></div>
+                    </div>
+                </div>
+
+                <!-- Selected Day Detail Card -->
+                <div id="cal-detail-card" class="lg:col-span-4 bg-orange-50/50 rounded-3xl p-5 border border-orange-100 min-h-[220px] flex flex-col justify-center">
+                    <div class="text-center space-y-2 text-slate-400">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-10 h-10 mx-auto text-brand-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                        </svg>
+                        <p id="cal-empty-t" class="text-sm font-bold text-slate-600">اختر يوم امتحان</p>
+                        <p id="cal-empty-d" class="text-xs text-slate-400">لتظهر تفاصيل المادة ونسبة إنجازك هنا.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== 4. BLOCKING 1-MINUTE URGENT MESSAGE & QURANIC VERSE ==================== -->
+    <div id="modal-urgent" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/75 backdrop-blur-md p-4 overflow-y-auto">
+        <!-- Stage 1: Urgent Alert (No click-outside dismiss) -->
+        <div id="urgent-stage-1" class="bg-white rounded-[2rem] max-w-md w-full p-7 sm:p-8 shadow-2xl border-2 border-red-200 text-center space-y-5 my-auto cal-detail-pop">
+            <div class="relative w-20 h-20 mx-auto flex items-center justify-center">
+                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-35"></span>
+                <div class="relative w-20 h-20 rounded-full bg-gradient-to-br from-red-500 to-rose-600 flex items-center justify-center text-white shadow-xl shadow-red-500/30">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-10 h-10" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+                    </svg>
+                </div>
+            </div>
+            <div class="space-y-2">
+                <h3 id="urg-alert-title" class="text-2xl font-black text-red-600">لديك رسالة طارئة!</h3>
+                <p id="urg-alert-sub" class="text-sm font-medium text-slate-500">توقف لحظة وافتح الرسالة لمتابعة التصفح.</p>
+            </div>
+            <button id="urg-open-btn" type="button" onclick="revealVerseStage()" class="w-full bg-gradient-to-l from-red-600 to-rose-600 hover:from-red-700 hover:to-rose-700 text-white font-extrabold text-base py-3.5 px-6 rounded-2xl shadow-lg shadow-red-500/25 transition-all active:scale-95">
+                افتح الرسالة
+            </button>
+        </div>
+
+        <!-- Stage 2: Motivational Quranic Verse -->
+        <div id="urgent-stage-2" class="hidden bg-gradient-to-br from-brand-50 via-white to-amber-50 rounded-[2rem] max-w-md w-full p-7 sm:p-8 shadow-2xl border border-orange-200 text-center space-y-5 my-auto cal-detail-pop">
+            <div class="w-16 h-16 mx-auto rounded-2xl bg-gradient-to-br from-brand-500 to-amber-500 flex items-center justify-center text-white shadow-lg shadow-brand-500/25">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+                </svg>
+            </div>
+            <span id="urg-verse-badge" class="inline-block text-[11px] font-extrabold px-3 py-1 rounded-full bg-brand-100 text-brand-700">رسالة طمأنينة وتحفيز</span>
+            <div class="space-y-3 py-1">
+                <p id="urg-verse-ar" class="text-2xl sm:text-3xl font-black text-slate-900 leading-relaxed" dir="rtl"></p>
+                <p id="urg-verse-en" class="text-sm font-medium text-slate-600 italic leading-relaxed hidden" dir="ltr"></p>
+                <p id="urg-verse-ref" class="text-xs font-extrabold text-brand-600"></p>
+            </div>
+            <button id="urg-close-btn" type="button" onclick="closeUrgentModal()" class="w-full bg-gradient-to-l from-brand-600 to-brand-500 hover:from-brand-700 hover:to-brand-600 text-white font-extrabold text-sm py-3.5 px-6 rounded-2xl shadow-lg shadow-brand-500/20 transition-all active:scale-95">
+                متابعة الدراسة
+            </button>
+        </div>
+    </div>
+
+    <!-- ==================== 5. EDIT NAME MODAL ==================== -->
+    <div id="modal-edit-name" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/55 backdrop-blur-sm p-4 overflow-y-auto">
+        <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl border border-orange-100 space-y-4 my-auto">
+            <h3 id="en-title" class="text-lg font-black text-slate-900">تعديل اسم الطالب</h3>
+            <form id="edit-name-form" class="space-y-4">
+                <input id="en-input" type="text" required maxlength="40" class="w-full px-4 py-3 rounded-2xl border border-orange-200 bg-orange-50/40 focus:bg-white focus:border-brand-500 outline-none text-slate-900 font-bold" />
+                <div class="flex items-center gap-2.5">
+                    <button id="en-save" type="submit" class="flex-1 bg-brand-500 hover:bg-brand-600 text-white font-bold py-2.5 rounded-xl text-sm transition-colors">حفظ</button>
+                    <button id="en-cancel" type="button" onclick="closeEditNameModal()" class="flex-1 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold py-2.5 rounded-xl text-sm transition-colors">إلغاء</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==================== 6. RESET CONFIRMATION MODAL ==================== -->
+    <div id="modal-reset" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/55 backdrop-blur-sm p-4 overflow-y-auto">
+        <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl border border-orange-100 space-y-4 text-center my-auto">
+            <h3 id="rst-title" class="text-lg font-black text-slate-900">تصفير جميع العلامات؟</h3>
+            <p id="rst-desc" class="text-sm text-slate-500">سيتم مسح جميع المحاضرات المؤشرة من هذا الجهاز ولا يمكن التراجع.</p>
+            <div class="flex items-center gap-2.5">
+                <button id="rst-confirm" type="button" onclick="confirmReset()" class="flex-1 bg-red-600 hover:bg-red-700 text-white font-bold py-2.5 rounded-xl text-sm transition-colors">نعم، صفّر</button>
+                <button id="rst-cancel" type="button" onclick="closeResetModal()" class="flex-1 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold py-2.5 rounded-xl text-sm transition-colors">إلغاء</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== 7. BACKUP & RESTORE PROGRESS CODE MODAL ==================== -->
+    <div id="modal-backup" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4 overflow-y-auto">
+        <div class="bg-white rounded-[2rem] max-w-md w-full p-6 sm:p-7 shadow-2xl border border-orange-100 space-y-4 my-auto cal-detail-pop">
+            <div class="flex items-start justify-between gap-2">
+                <div>
+                    <h3 id="bk-title" class="text-lg sm:text-xl font-black text-slate-900">حفظ واستعادة كود التقدم</h3>
+                    <p id="bk-desc" class="text-xs text-slate-500 font-medium mt-0.5 leading-relaxed">
+                        يتم الحفظ تلقائياً عبر عدة طبقات في المتصفح. يمكنك أيضاً نسخ كودك الشخصي لحفظه أو لصقه في أي متصفح أو جهاز آخر.
+                    </p>
+                </div>
+                <button type="button" onclick="closeBackupModal()" class="w-8 h-8 rounded-xl bg-slate-100 hover:bg-red-50 text-slate-600 hover:text-red-600 flex items-center justify-center font-black text-base transition-colors shrink-0">×</button>
+            </div>
+
+            <div class="space-y-1.5">
+                <div class="flex items-center justify-between">
+                    <label id="bk-code-label" for="bk-code-textarea" class="text-xs font-extrabold text-brand-700">كود التقدم الخاص بك</label>
+                    <span id="bk-status-msg" class="text-[11px] font-extrabold text-emerald-600 hidden"></span>
+                </div>
+                <textarea
+                    id="bk-code-textarea"
+                    rows="3"
+                    dir="ltr"
+                    class="w-full p-3 rounded-2xl border border-orange-200 bg-orange-50/40 focus:bg-white focus:border-brand-500 outline-none text-xs font-mono text-slate-800 break-all"
+                ></textarea>
+            </div>
+
+            <div class="flex items-center gap-2.5">
+                <button id="bk-copy-btn" type="button" onclick="copyBackupCode()" class="flex-1 bg-gradient-to-l from-brand-600 to-brand-500 hover:from-brand-700 hover:to-brand-600 text-white font-extrabold py-2.5 px-4 rounded-xl text-xs sm:text-sm shadow-md shadow-brand-500/20 transition-all active:scale-95">
+                    نسخ الكود
+                </button>
+                <button id="bk-restore-btn" type="button" onclick="restoreFromBackupCode()" class="flex-1 bg-orange-100 hover:bg-orange-200 text-brand-800 font-extrabold py-2.5 px-4 rounded-xl text-xs sm:text-sm transition-all active:scale-95">
+                    استعادة الكود
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        /**
+         * Multi-layered persistence engine for Google Sites iframes:
+         * 1. localStorage
+         * 2. sessionStorage
+         * 3. window.name (JSON envelope)
+         * 4. URL hash (#state=...)
+         * Merges and hydrates state across all layers on load so reloads never lose data.
+         */
+        const persistentStore = (() => {
+            const ENVELOPE_PREFIX = 'TARAKUMATI_STORE_V3::';
+            const HASH_PREFIX = '#state=';
+            const memFallback = {};
+            const channelStatus = {
+                localStorage: false,
+                sessionStorage: false,
+                windowName: false,
+                urlHash: false
+            };
+
+            function probeStorage(storageObj) {
+                try {
+                    if (!storageObj) return false;
+                    const testKey = '__tarakumati_probe_' + Math.random().toString(36).slice(2);
+                    storageObj.setItem(testKey, '1');
+                    storageObj.removeItem(testKey);
+                    return true;
+                } catch (e) {
+                    return false;
+                }
+            }
+
+            channelStatus.localStorage = probeStorage(window.localStorage);
+            channelStatus.sessionStorage = probeStorage(window.sessionStorage);
+
+            function encodeBase64Url(str) {
+                try {
+                    const bytes = new TextEncoder().encode(str);
+                    let bin = '';
+                    for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+                    return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+                } catch (e) {
+                    return encodeURIComponent(str);
+                }
+            }
+
+            function decodeBase64Url(b64) {
+                try {
+                    let norm = b64.replace(/-/g, '+').replace(/_/g, '/');
+                    while (norm.length % 4) norm += '=';
+                    const bin = atob(norm);
+                    const bytes = new Uint8Array(bin.length);
+                    for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+                    return new TextDecoder().decode(bytes);
+                } catch (e) {
+                    return decodeURIComponent(b64);
+                }
+            }
+
+            function readWindowNameMap() {
+                try {
+                    const rawName = typeof window.name === 'string' ? window.name : '';
+                    if (rawName.startsWith(ENVELOPE_PREFIX)) {
+                        const parsed = JSON.parse(rawName.slice(ENVELOPE_PREFIX.length));
+                        if (parsed && typeof parsed === 'object') {
+                            channelStatus.windowName = true;
+                            return parsed;
+                        }
+                    }
+                } catch (e) {}
+                return {};
+            }
+
+            function writeWindowNameMap(map) {
+                try {
+                    window.name = ENVELOPE_PREFIX + JSON.stringify(map);
+                    channelStatus.windowName = true;
+                    return true;
+                } catch (e) {
+                    return false;
+                }
+            }
+
+            function readHashMap() {
+                try {
+                    const h = window.location.hash || '';
+                    if (h.startsWith(HASH_PREFIX) && h.length > HASH_PREFIX.length) {
+                        const decoded = decodeBase64Url(h.slice(HASH_PREFIX.length));
+                        const parsed = JSON.parse(decoded);
+                        if (parsed && typeof parsed === 'object') {
+                            channelStatus.urlHash = true;
+                            return parsed;
+                        }
+                    }
+                } catch (e) {}
+                return {};
+            }
+
+            function writeHashMap(map) {
+                try {
+                    const encoded = HASH_PREFIX + encodeBase64Url(JSON.stringify(map));
+                    if (window.location.hash !== encoded) {
+                        try {
+                            window.history.replaceState(null, '', encoded);
+                        } catch (histErr) {
+                            window.location.hash = encoded;
+                        }
+                    }
+                    channelStatus.urlHash = true;
+                    return true;
+                } catch (e) {
+                    return false;
+                }
+            }
+
+            function hydrateAll() {
+                const merged = {};
+                const hashData = readHashMap();
+                Object.assign(merged, hashData);
+
+                const wnData = readWindowNameMap();
+                Object.assign(merged, wnData);
+
+                if (channelStatus.sessionStorage) {
+                    try {
+                        for (let i = 0; i < window.sessionStorage.length; i++) {
+                            const k = window.sessionStorage.key(i);
+                            if (k && k.startsWith('tarakumati_')) {
+                                merged[k] = window.sessionStorage.getItem(k);
+                            }
+                        }
+                    } catch (e) {}
+                }
+
+                if (channelStatus.localStorage) {
+                    try {
+                        for (let i = 0; i < window.localStorage.length; i++) {
+                            const k = window.localStorage.key(i);
+                            if (k && k.startsWith('tarakumati_')) {
+                                merged[k] = window.localStorage.getItem(k);
+                            }
+                        }
+                    } catch (e) {}
+                }
+
+                Object.assign(merged, memFallback);
+
+                // Sync hydrated entries back across active channels so every layer stays aligned
+                writeWindowNameMap(merged);
+                if (channelStatus.sessionStorage) {
+                    Object.keys(merged).forEach(k => {
+                        try { window.sessionStorage.setItem(k, String(merged[k])); } catch (e) {}
+                    });
+                }
+                if (channelStatus.localStorage) {
+                    Object.keys(merged).forEach(k => {
+                        try { window.localStorage.setItem(k, String(merged[k])); } catch (e) {}
+                    });
+                }
+                if (Object.keys(merged).length > 0) {
+                    writeHashMap(merged);
+                }
+                return merged;
+            }
+
+            let cache = hydrateAll();
+
+            return {
+                get(key) {
+                    if (Object.prototype.hasOwnProperty.call(cache, key)) {
+                        return cache[key];
+                    }
+                    if (channelStatus.localStorage) {
+                        try {
+                            const v = window.localStorage.getItem(key);
+                            if (v !== null) { cache[key] = v; return v; }
+                        } catch (e) {}
+                    }
+                    if (channelStatus.sessionStorage) {
+                        try {
+                            const v = window.sessionStorage.getItem(key);
+                            if (v !== null) { cache[key] = v; return v; }
+                        } catch (e) {}
+                    }
+                    return null;
+                },
+                set(key, val) {
+                    const strVal = String(val);
+                    cache[key] = strVal;
+                    memFallback[key] = strVal;
+
+                    if (channelStatus.localStorage) {
+                        try { window.localStorage.setItem(key, strVal); } catch (e) {}
+                    }
+                    if (channelStatus.sessionStorage) {
+                        try { window.sessionStorage.setItem(key, strVal); } catch (e) {}
+                    }
+                    writeWindowNameMap(cache);
+                    writeHashMap(cache);
+                },
+                exportSnapshot(payloadObj) {
+                    return encodeBase64Url(JSON.stringify(payloadObj));
+                },
+                importSnapshot(codeStr) {
+                    const trimmed = (codeStr || '').trim();
+                    if (!trimmed) return null;
+                    const rawJson = trimmed.startsWith(HASH_PREFIX)
+                        ? decodeBase64Url(trimmed.slice(HASH_PREFIX.length))
+                        : decodeBase64Url(trimmed);
+                    const parsed = JSON.parse(rawJson);
+                    if (!parsed || typeof parsed !== 'object') return null;
+                    return parsed;
+                },
+                getDiagnostics() {
+                    return { ...channelStatus };
+                }
+            };
+        })();
+
+        const KEYS = {
+            checked: 'tarakumati_checked_v3',
+            name: 'tarakumati_name_v3',
+            lang: 'tarakumati_lang_v3',
+            urgentElapsed: 'tarakumati_urgent_elapsed_v3',
+            urgentTriggered: 'tarakumati_urgent_triggered_v3'
+        };
+
+        const I18N = {
+            ar: {
+                brand: 'تراكماتي',
+                wSub: 'أدخل اسمك لتخصيص لوحة متابعة المحاضرات والامتحانات.',
+                wNameLbl: 'اسم الطالب',
+                wNamePh: 'مثال: د. أحمد علي',
+                wSubmit: 'ابدأ الدراسة الآن',
+                credit: 'هذا العمل مقدم من سلسلة قنوات الموست',
+                tgBtn: 'انضم إلى قناة الموست',
+                greeting: 'أهلاً،',
+                defStudent: 'الطالب',
+                editTip: 'تعديل الاسم',
+                backupBtn: 'نسخ / استعادة',
+                backupTip: 'حفظ / استعادة التقدم',
+                storageActive: 'حفظ نشط',
+                storageFallback: 'حفظ مؤقت / كود',
+                calLabel: 'جدول الامتحانات (3D)',
+                langBtn: 'EN',
+                overall: 'الإنجاز الكلي',
+                completed: 'المكتملة:',
+                remaining: 'المتبقية:',
+                nextExam: 'أقرب امتحان قادم',
+                allDone: 'انتهت جميع الامتحانات!',
+                bestWishes: 'كل التوفيق في النتائج',
+                doneBadge: 'مكتمل',
+                at9am: '09:00 صباحاً',
+                days: 'يوم', hours: 'ساعة', mins: 'دقيقة', secs: 'ثانية',
+                dS: 'ي', hS: 'س', mS: 'د', sS: 'ث',
+                fltAll: 'الكل', fltTheo: 'نظري', fltPrac: 'عملي',
+                hint: 'اضغط على أي مادة لعرض المحاضرات',
+                reset: 'تصفير العلامات',
+                expired: 'انتهى الوقت',
+                expiredNote: 'انتهى وقت هذا الامتحان — يمكنك استعراض المحاضرات فقط بدون تعديل.',
+                completedRatio: 'مكتملة',
+                calTitle: 'جدول الامتحانات التفاعلي (3D)',
+                calHint: 'حرّك الماوس فوق التقويم أو اضغط على أي يوم امتحان',
+                dec26: 'ديسمبر 2026', jan27: 'يناير 2027',
+                legTheo: 'امتحان نظري', legPrac: 'امتحان عملي', legToday: 'اليوم (17 ديسمبر)',
+                todayShort: 'اليوم',
+                weekdays: ['الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'],
+                calEmptyT: 'اختر يوم امتحان',
+                calEmptyD: 'لتظهر تفاصيل المادة ونسبة إنجازك هنا.',
+                calTimeLeft: 'الوقت المتبقي للامتحان',
+                calProg: 'نسبة إنجازك في المادة',
+                calJump: 'الانتقال لمحاضرات المادة ←',
+                calExpired: 'انتهى وقت هذا الامتحان',
+                urgTitle: 'لديك رسالة طارئة!',
+                urgSub: 'توقف لحظة وافتح الرسالة لمتابعة التصفح.',
+                urgOpen: 'افتح الرسالة',
+                urgBadge: 'رسالة طمأنينة وتحفيز',
+                urgClose: 'متابعة الدراسة',
+                urgPillDone: 'رسالة',
+                enTitle: 'تعديل اسم الطالب', save: 'حفظ', cancel: 'إلغاء',
+                rstTitle: 'تصفير جميع العلامات؟',
+                rstDesc: 'سيتم مسح جميع المحاضرات المؤشرة من هذا الجهاز ولا يمكن التراجع.',
+                rstConfirm: 'نعم، صفّر',
+                bkTitle: 'حفظ واستعادة كود التقدم',
+                bkDesc: 'يتم الحفظ تلقائياً عبر عدة طبقات في المتصفح. يمكنك أيضاً نسخ كودك الشخصي لحفظه أو لصقه في أي متصفح أو جهاز آخر.',
+                bkCodeLbl: 'كود التقدم الخاص بك',
+                bkCopy: 'نسخ الكود',
+                bkCopied: 'تم نسخ الكود!',
+                bkRestore: 'استعادة الكود',
+                bkRestored: 'تمت الاستعادة بنجاح!',
+                bkInvalid: 'كود غير صالح'
+            },
+            en: {
+                brand: 'Tarakumati',
+                wSub: 'Enter your name to personalize your lectures and exams dashboard.',
+                wNameLbl: 'Student Name',
+                wNamePh: 'e.g., Dr. Ahmed Ali',
+                wSubmit: 'Start Studying Now',
+                credit: 'Presented by Almost Channels',
+                tgBtn: 'Join Almost Channel',
+                greeting: 'Hi,',
+                defStudent: 'Student',
+                editTip: 'Edit name',
+                backupBtn: 'Backup / Restore',
+                backupTip: 'Save / Restore Progress',
+                storageActive: 'Auto-Save Active',
+                storageFallback: 'Session / Code Save',
+                calLabel: 'Exam Schedule (3D)',
+                langBtn: 'عربي',
+                overall: 'Overall Progress',
+                completed: 'Completed:',
+                remaining: 'Remaining:',
+                nextExam: 'Closest Upcoming Exam',
+                allDone: 'All exams have finished!',
+                bestWishes: 'Best wishes for your results',
+                doneBadge: 'Done',
+                at9am: '09:00 AM',
+                days: 'Days', hours: 'Hours', mins: 'Mins', secs: 'Secs',
+                dS: 'd', hS: 'h', mS: 'm', sS: 's',
+                fltAll: 'All', fltTheo: 'Theoretical', fltPrac: 'Practical',
+                hint: 'Click any subject to view its lectures',
+                reset: 'Reset Progress',
+                expired: "Time's Up",
+                expiredNote: 'This exam time has passed — lectures are view-only and locked.',
+                completedRatio: 'completed',
+                calTitle: 'Interactive Exam Schedule (3D)',
+                calHint: 'Move your cursor over the calendar or click any exam day',
+                dec26: 'December 2026', jan27: 'January 2027',
+                legTheo: 'Theoretical Exam', legPrac: 'Practical Exam', legToday: 'Today (Dec 17)',
+                todayShort: 'Today',
+                weekdays: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'],
+                calEmptyT: 'Select an exam day',
+                calEmptyD: 'Subject details and your progress will appear here.',
+                calTimeLeft: 'Time remaining until exam',
+                calProg: 'Your progress in this subject',
+                calJump: 'Jump to Subject Lectures →',
+                calExpired: 'This exam time has passed',
+                urgTitle: 'You have an urgent message!',
+                urgSub: 'Pause for a moment and open the message to continue.',
+                urgOpen: 'Open Message',
+                urgBadge: 'A Moment of Encouragement',
+                urgClose: 'Continue Studying',
+                urgPillDone: 'Message',
+                enTitle: 'Edit Student Name', save: 'Save', cancel: 'Cancel',
+                rstTitle: 'Reset all checkmarks?',
+                rstDesc: 'All completed lecture marks will be cleared from this device.',
+                rstConfirm: 'Yes, Reset',
+                bkTitle: 'Backup & Restore Progress Code',
+                bkDesc: 'Your progress auto-saves across multiple browser layers. You can also copy your personal code or paste one on another browser/device.',
+                bkCodeLbl: 'Your Personal Progress Code',
+                bkCopy: 'Copy Code',
+                bkCopied: 'Code copied!',
+                bkRestore: 'Restore Code',
+                bkRestored: 'Restored successfully!',
+                bkInvalid: 'Invalid code'
+            }
+        };
+
+        const QURAN_VERSES = [
+            { ar: '﴿فَإِنَّ مَعَ الْعُسْرِ يُسْرًا﴾', en: '"For indeed, with hardship will be ease."', refAr: 'سورة الشرح – آية 5', refEn: 'Surah Ash-Sharh – 94:5' },
+            { ar: '﴿وَلَسَوْفَ يُعْطِيكَ رَبُّكَ فَتَرْضَىٰ﴾', en: '"And your Lord is going to give you, and you will be satisfied."', refAr: 'سورة الضحى – آية 5', refEn: 'Surah Ad-Duha – 93:5' },
+            { ar: '﴿لَا يُكَلِّفُ اللَّهُ نَفْسًا إِلَّا وُسْعَهَا﴾', en: '"Allah does not charge a soul except with that within its capacity."', refAr: 'سورة البقرة – آية 286', refEn: 'Surah Al-Baqarah – 2:286' },
+            { ar: '﴿وَمَن يَتَوَكَّلْ عَلَى اللَّهِ فَهُوَ حَسْبُهُ﴾', en: '"And whoever relies upon Allah – then He is sufficient for him."', refAr: 'سورة الطلاق – آية 3', refEn: 'Surah At-Talaq – 65:3' },
+            { ar: '﴿إِنَّ اللَّهَ مَعَ الصَّابِرِينَ﴾', en: '"Indeed, Allah is with the patient."', refAr: 'سورة البقرة – آية 153', refEn: 'Surah Al-Baqarah – 2:153' },
+            { ar: '﴿وَأَن لَّيْسَ لِلْإِنسَانِ إِلَّا مَا سَعَىٰ﴾', en: '"And that there is not for man except that for which he strives."', refAr: 'سورة النجم – آية 39', refEn: 'Surah An-Najm – 53:39' },
+            { ar: '﴿رَبِّ اشْرَحْ لِي صَدْرِي وَيَسِّرْ لِي أَمْرِي﴾', en: '"My Lord, expand for me my breast and ease for me my task."', refAr: 'سورة طه – آية 25-26', refEn: 'Surah Taha – 20:25-26' }
+        ];
+
+        const EXAMS = [
+            // --- PRACTICAL ---
+            {
+                id: 'patho-prac', nameAr: 'الأمراض (الباثو)', nameEn: 'Pathology', type: 'practical',
+                dateStr: '2026-12-20T09:00:00+03:00', dayAr: 'الأحد 20/12/2026',
+                sections: [{ title: 'Practical Labs (10)', items: [
+                    { id: 'pp1', label: 'Lab 1: Cellular Necrosis' },
+                    { id: 'pp2', label: 'Lab 2: Cellular Degeneration' },
+                    { id: 'pp3', label: 'Lab 3: Acute Inflammation' },
+                    { id: 'pp4', label: 'Lab 4: Circulatory Disturbances' },
+                    { id: 'pp5', label: 'Lab 5: Neoplasia P1' },
+                    { id: 'pp6', label: 'Lab 6: Neoplasia P2' },
+                    { id: 'pp7', label: 'Lab 7: Hematopathology P1' },
+                    { id: 'pp8', label: 'Lab 8: Genetics' },
+                    { id: 'pp9', label: 'Lab 9: Chronic Inflammation, Repair and Healing' },
+                    { id: 'pp10', label: 'Lab 10: Hematopathology P2' }
+                ]}]
+            },
+            {
+                id: 'micro-prac', nameAr: 'الأحياء المجهرية (المايكرو)', nameEn: 'Microbiology', type: 'practical',
+                dateStr: '2026-12-22T09:00:00+03:00', dayAr: 'الثلاثاء 22/12/2026',
+                sections: [{ title: 'Practical Labs (11)', items: [
+                    { id: 'mp1', label: 'Lab 1: Introduction to Medical Microbiology' },
+                    { id: 'mp2', label: 'Lab 2: Staining Methods' },
+                    { id: 'mp3', label: 'Lab 3: Culture Media' },
+                    { id: 'mp4', label: 'Lab 4: Culture Characteristics' },
+                    { id: 'mp5', label: 'Lab 5: Antimicrobial Susceptibility' },
+                    { id: 'mp6', label: 'Lab 6: Agglutination Test' },
+                    { id: 'mp7', label: 'Lab 7: Antigen-Antibody Interaction' },
+                    { id: 'mp8', label: 'Lab 8: Immunofluorescence' },
+                    { id: 'mp9', label: 'Lab 9: Complement Fixation Test' },
+                    { id: 'mp10', label: 'Lab 10: ELISA & Radioimmunoassay' },
+                    { id: 'mp11', label: 'Lab 11: Specimen Collection' }
+                ]}]
+            },
+            {
+                id: 'para-prac', nameAr: 'الطفيليات', nameEn: 'Parasitology', type: 'practical',
+                dateStr: '2026-12-24T09:00:00+03:00', dayAr: 'الخميس 24/12/2026',
+                sections: [{ title: 'Practical Labs (10)', items: [
+                    { id: 'prp1', label: 'Lab 1: Pathogenic Protozoa' },
+                    { id: 'prp2', label: 'Lab 2: Nonpathogenic Protozoa' },
+                    { id: 'prp3', label: 'Lab 3: Free-living Amoeba & Blastocystis hominis' },
+                    { id: 'prp4', label: 'Lab 4: Flagellate Protozoa' },
+                    { id: 'prp5', label: 'Lab 5: Hemoflagellates' },
+                    { id: 'prp6', label: 'Lab 6: Coccidia' },
+                    { id: 'prp7', label: 'Lab 7: Malaria P1' },
+                    { id: 'prp8', label: 'Lab 8: Malaria P2' },
+                    { id: 'prp9', label: 'Lab 9: Entomology P1' },
+                    { id: 'prp10', label: 'Lab 10: Entomology P2' }
+                ]}]
+            },
+            // --- THEORETICAL ---
+            {
+                id: 'para-theo', nameAr: 'الطفيليات', nameEn: 'Parasitology', type: 'theoretical',
+                dateStr: '2026-12-27T09:00:00+03:00', dayAr: 'الأحد 27/12/2026',
+                sections: [{ title: 'Theoretical Lectures (19)', items: [
+                    { id: 'prt1', label: 'L1+L2 | Introduction to Parasitology' },
+                    { id: 'prt2', label: 'L3+L4 | Protozoa' },
+                    { id: 'prt3', label: 'L5+L6 | Free-living Amoeba & Blastocystis' },
+                    { id: 'prt4', label: 'L7 | Intestinal Flagellates' },
+                    { id: 'prt5', label: 'L8 | Trichomonas spp.' },
+                    { id: 'prt6', label: 'L9 | Introduction to Haemoflagellates' },
+                    { id: 'prt7', label: 'L10 | Leishmania donovani' },
+                    { id: 'prt8', label: 'L11 | Cutaneous Leishmaniasis' },
+                    { id: 'prt9', label: 'L12 | Trypanosoma' },
+                    { id: 'prt10', label: 'L13 | Toxoplasmosis' },
+                    { id: 'prt11', label: 'L14 | Toxoplasmosis & Cryptosporidiosis' },
+                    { id: 'prt12', label: 'L15 | Isospora belli' },
+                    { id: 'prt13', label: 'L16 | Balantidium coli' },
+                    { id: 'prt14', label: 'L17 | Malaria P1' },
+                    { id: 'prt15', label: 'L18 | Malaria P2' },
+                    { id: 'prt16', label: 'L19 | Malaria P3' },
+                    { id: 'prt17', label: 'L20 | Entomology P1' },
+                    { id: 'prt18', label: 'L21 | Entomology P2' },
+                    { id: 'prt19', label: 'L22 | Entomology P3' }
+                ]}]
+            },
+            {
+                id: 'comm-theo', nameAr: 'طب المجتمع', nameEn: 'Community Medicine', type: 'theoretical',
+                dateStr: '2026-12-31T09:00:00+03:00', dayAr: 'الخميس 31/12/2026',
+                sections: [
+                    { title: 'Biostatistics (L1–L9)', items: [
+                        { id: 'cb1', label: 'L1 | Introduction to Biostatistics' },
+                        { id: 'cb2', label: 'L2 | Tabular Presentation of Data' },
+                        { id: 'cb3', label: 'L3 | Graphical Presentation' },
+                        { id: 'cb4', label: 'L4 | Measurement of Central Location' },
+                        { id: 'cb5', label: 'L5 | Measures of Variability' },
+                        { id: 'cb6', label: 'L6 | Normal Distribution' },
+                        { id: 'cb7', label: 'L7 | Z-test' },
+                        { id: 'cb8', label: 'L8 | T-test' },
+                        { id: 'cb9', label: 'L9 | Chi-square Test' }
+                    ]},
+                    { title: 'Nutrition (L1–L11)', items: [
+                        { id: 'cn1', label: 'L1 | Public Health Nutrition' },
+                        { id: 'cn2', label: 'L2 | Energy Balance' },
+                        { id: 'cn3', label: 'L3 | Energy Yielding Nutrients' },
+                        { id: 'cn4', label: 'L4 | Nutrition and Infection' },
+                        { id: 'cn5', label: 'L5 | Nutritional Requirements in Pregnancy and Lactation' },
+                        { id: 'cn6', label: 'L6 | Pediatric and Child Nutrition' },
+                        { id: 'cn7', label: 'L7 | Nutritional Assessment' },
+                        { id: 'cn8', label: 'L8 | Malnutrition' },
+                        { id: 'cn9', label: 'L9 | Obesity' },
+                        { id: 'cn10', label: 'L10 | Therapeutic Diet' },
+                        { id: 'cn11', label: 'L11 | Anemia' }
+                    ]},
+                    { title: 'Practical Biostatistics (Lab 1–Lab 9)', items: [
+                        { id: 'cp1', label: 'Lab 1: Biostatistics' },
+                        { id: 'cp2', label: 'Lab 2: Biostatistics' },
+                        { id: 'cp3', label: 'Lab 3: Biostatistics' },
+                        { id: 'cp4', label: 'Lab 4: Biostatistics' },
+                        { id: 'cp5', label: 'Lab 5: Biostatistics' },
+                        { id: 'cp6', label: 'Lab 6: Biostatistics' },
+                        { id: 'cp7', label: 'Lab 7: Biostatistics' },
+                        { id: 'cp8', label: 'Lab 8: Biostatistics' },
+                        { id: 'cp9', label: 'Lab 9: Biostatistics' }
+                    ]}
+                ]
+            },
+            {
+                id: 'pharma-theo', nameAr: 'الأدوية (الفارما)', nameEn: 'Pharmacology', type: 'theoretical',
+                dateStr: '2027-01-05T09:00:00+03:00', dayAr: 'الثلاثاء 5/1/2027',
+                sections: [
+                    { title: 'Introduction (L1–L7)', items: [
+                        { id: 'ph1', label: 'L1 Introduction to Pharmacology' },
+                        { id: 'ph2', label: 'L2 Evidence Based Medicine' },
+                        { id: 'ph3', label: 'L3 Sources of Drugs' },
+                        { id: 'ph4', label: 'L4 Pharmacodynamics P1' },
+                        { id: 'ph5', label: 'L5 Pharmacodynamics P2' },
+                        { id: 'ph6', label: 'L6 Pharmacokinetics P1, P2 & P3' },
+                        { id: 'ph7', label: 'L7 Pharmacokinetics P4' }
+                    ]},
+                    { title: 'Autonomic Nervous System', items: [
+                        { id: 'ph8', label: 'L8 Sympathetic System' },
+                        { id: 'ph12', label: 'L12 Parasympathetic System' }
+                    ]},
+                    { title: 'Autacoids', items: [
+                        { id: 'ph9', label: 'L9 Histamine and Anti-Histamine' },
+                        { id: 'ph13', label: 'L13 Serotonin, Kinin & Prostaglandin' }
+                    ]},
+                    { title: 'Antianemic Drugs', items: [
+                        { id: 'ph10', label: 'L10 Anemia Drugs P1' },
+                        { id: 'ph11', label: 'L11 Anemia Drugs P2' }
+                    ]},
+                    { title: 'Antibacterial Drugs (L14–L19)', items: [
+                        { id: 'ph14', label: 'L14 Antibacterial Drugs P1' },
+                        { id: 'ph15', label: 'L15 Antibacterial Drugs P2' },
+                        { id: 'ph16', label: 'L16 Antibacterial Drugs P3' },
+                        { id: 'ph17', label: 'L17 Antibacterial Drugs P4' },
+                        { id: 'ph18', label: 'L18 Antibacterial Drugs for Tuberculosis' },
+                        { id: 'ph19', label: 'L19 Drug Resistance' }
+                    ]},
+                    { title: 'Antifungal Drugs', items: [
+                        { id: 'ph20', label: 'L20 Antifungal Drugs P1' },
+                        { id: 'ph21', label: 'L21 Antifungal Drugs P2' }
+                    ]},
+                    { title: 'NSAIDs & Analgesics', items: [
+                        { id: 'ph22', label: 'L22 NSAIDs' },
+                        { id: 'ph23', label: 'L23 Opioid Analgesics' }
+                    ]},
+                    { title: 'Antiprotozoal & Anthelmintic Drugs', items: [
+                        { id: 'ph24', label: 'L24 Antiprotozoal Drugs' },
+                        { id: 'ph25', label: 'L25 Anthelmintic Drugs' }
+                    ]}
+                ]
+            },
+            {
+                id: 'micro-theo', nameAr: 'الأحياء المجهرية (المايكرو)', nameEn: 'Microbiology', type: 'theoretical',
+                dateStr: '2027-01-11T09:00:00+03:00', dayAr: 'الاثنين 11/1/2027',
+                sections: [
+                    { title: 'General Microbiology (L1–L11)', items: [
+                        { id: 'mg1', label: 'L1 Introduction' },
+                        { id: 'mg2', label: 'L2 Classification and Grouping of Bacteria' },
+                        { id: 'mg3', label: 'L3 Bacterial Wall Structure P1' },
+                        { id: 'mg4', label: 'L4 Bacterial Wall Structure P2' },
+                        { id: 'mg5', label: 'L5 Growth of Bacteria' },
+                        { id: 'mg6', label: 'L6 Growth Requirements' },
+                        { id: 'mg7', label: 'L7 Bacterial Metabolism P1 & P2' },
+                        { id: 'mg8', label: 'L8 Bacterial Pathogenesis' },
+                        { id: 'mg9', label: 'L9 Molecular Microbiology' },
+                        { id: 'mg10', label: 'L10 Sterilization & Disinfection' },
+                        { id: 'mg11', label: 'L11 Antimicrobial Chemotherapy and Resistance' }
+                    ]},
+                    { title: 'Genetics (L1–L2)', items: [
+                        { id: 'mgn1', label: 'L1 Principles of Microbial Genetics' },
+                        { id: 'mgn2', label: 'L2 Genetic Engineering' }
+                    ]},
+                    { title: 'Immunology (L1–L16)', items: [
+                        { id: 'mi1', label: 'L1 Introduction to Immune System' },
+                        { id: 'mi2', label: 'L2 Basis of Body Defense' },
+                        { id: 'mi3', label: 'L3+L4 Immune Response P1+P2' },
+                        { id: 'mi5', label: 'L5 Humoral Immunity' },
+                        { id: 'mi6', label: 'L6 Adaptive Immunity' },
+                        { id: 'mi7', label: 'L7 Cellular Immunity' },
+                        { id: 'mi8', label: 'L8 Cytokines' },
+                        { id: 'mi9', label: 'L9 Complement System' },
+                        { id: 'mi10', label: 'L10+L11 MHC' },
+                        { id: 'mi12', label: 'L12 Transplantation' },
+                        { id: 'mi13', label: 'L13+L14 Immunodeficiency' },
+                        { id: 'mi15', label: 'L15 Hypersensitivity Reactions' },
+                        { id: 'mi16', label: 'L16 Tumor Immunity' }
+                    ]},
+                    { title: 'Virology (L1–L6)', items: [
+                        { id: 'mv1', label: 'L1 Introduction' },
+                        { id: 'mv2', label: 'L2 Classification of Viruses' },
+                        { id: 'mv3', label: 'L3 Viral Replication' },
+                        { id: 'mv4', label: 'L4 Host Defense' },
+                        { id: 'mv5', label: 'L5 Pathogenesis' },
+                        { id: 'mv6', label: 'L6 Antiviral Therapy' }
+                    ]}
+                ]
+            },
+            {
+                id: 'patho-theo', nameAr: 'الأمراض (الباثو)', nameEn: 'Pathology', type: 'theoretical',
+                dateStr: '2027-01-17T09:00:00+03:00', dayAr: 'الأحد 17/1/2027',
+                sections: [
+                    { title: 'Cellular Pathology (L1–L5)', items: [
+                        { id: 'pc1', label: 'L1 Cell Adaptation and Injury' },
+                        { id: 'pc2', label: 'L2 Cell Injury and Cell Death' },
+                        { id: 'pc3', label: 'L3 Irreversible Cell Injury P1' },
+                        { id: 'pc4', label: 'L4 Irreversible Cell Injury P2' },
+                        { id: 'pc5', label: 'L5 Intracellular Accumulations' }
+                    ]},
+                    { title: 'Circulatory Disturbances (L1–L3)', items: [
+                        { id: 'pcd1', label: 'L1 Hemodynamic Disorders' },
+                        { id: 'pcd2', label: 'L2 Hemostasis and Thrombosis' },
+                        { id: 'pcd3', label: 'L3 Embolism' }
+                    ]},
+                    { title: 'Inflammation (L1+L2 to L9)', items: [
+                        { id: 'pi1', label: 'L1+L2 Inflammation' },
+                        { id: 'pi3', label: 'L3+L4 Inflammation' },
+                        { id: 'pi5', label: 'L5+L6 Fate of Acute Inflammation' },
+                        { id: 'pi7', label: 'L7 Chronic Inflammation' },
+                        { id: 'pi8', label: 'L8 Repair and Healing P1' },
+                        { id: 'pi9', label: 'L9 Repair and Healing P2' }
+                    ]},
+                    { title: 'Neoplasia (L1–L9)', items: [
+                        { id: 'pn1', label: 'L1 Neoplasia' },
+                        { id: 'pn2', label: 'L2 Neoplasia' },
+                        { id: 'pn3', label: 'L3 Neoplasia' },
+                        { id: 'pn4', label: 'L4 Neoplasia' },
+                        { id: 'pn5', label: 'L5 Neoplasia' },
+                        { id: 'pn6', label: 'L6 Neoplasia' },
+                        { id: 'pn7', label: 'L7 Neoplasia' },
+                        { id: 'pn8', label: 'L8 Neoplasia' },
+                        { id: 'pn9', label: 'L9 Neoplasia' }
+                    ]},
+                    { title: 'Genetics (L1–L4)', items: [
+                        { id: 'pg1', label: 'L1 Medical Genetics' },
+                        { id: 'pg2', label: 'L2 Cytogenetic Disorders' },
+                        { id: 'pg3', label: 'L3 Structural Abnormalities' },
+                        { id: 'pg4', label: 'L4 Single Gene Disorders' }
+                    ]},
+                    { title: 'Hematopathology (L1–L10)', items: [
+                        { id: 'phm1', label: 'L1 RBC Disorders' },
+                        { id: 'phm2', label: 'L2 Hypochromic Anaemias' },
+                        { id: 'phm3', label: 'L3 Macrocytic Anaemia' },
+                        { id: 'phm4', label: 'L4+L5 Haemolytic Anaemia' },
+                        { id: 'phm6', label: 'L6 Bleeding Disorders' },
+                        { id: 'phm7', label: 'L7 WBC Disorders P1' },
+                        { id: 'phm8', label: 'L8 WBC Disorders P2' },
+                        { id: 'phm9', label: 'L9 WBC Disorders P3' },
+                        { id: 'phm10', label: 'L10 Blood Transfusion' }
+                    ]},
+                    { title: 'Musculoskeletal System', items: [{ id: 'pms1', label: 'Complete Lectures File' }] },
+                    { title: 'Male Genital Tract', items: [{ id: 'pmg1', label: 'Complete Lectures File' }] }
+                ]
+            },
+            {
+                id: 'surg-theo', nameAr: 'الجراحة', nameEn: 'Surgery', type: 'theoretical',
+                dateStr: '2027-01-21T09:00:00+03:00', dayAr: 'الخميس 21/1/2027',
+                sections: [{ title: 'Theoretical Lectures (L1–L16)', items: [
+                    { id: 's1', label: 'L1 Wound Healing' },
+                    { id: 's2', label: 'L2 Obtaining a Fine Scar' },
+                    { id: 's3', label: 'L3 Haemorrhage' },
+                    { id: 's4', label: 'L4 Surgical Infections' },
+                    { id: 's5', label: 'L5 Specific Surgical Infections' },
+                    { id: 's6', label: 'L6 Fluids, Electrolytes & Acid-Base Balance' },
+                    { id: 's7', label: 'L7 Sterilization Precautions' },
+                    { id: 's8', label: 'L8 Shock' },
+                    { id: 's9', label: 'L9 Surgical Oncology' },
+                    { id: 's10', label: 'L10 ATLS' },
+                    { id: 's11', label: 'L11 Burns' },
+                    { id: 's12', label: 'L12 Ulcer, Sinus and Fistula' },
+                    { id: 's13', label: 'L13 Parasites of Surgical Importance' },
+                    { id: 's14', label: 'L14 Surgical Nutrition P1' },
+                    { id: 's15', label: 'L15 Surgical Nutrition P2' },
+                    { id: 's16', label: 'L16 Metabolic Response to Trauma' }
+                ]}]
+            }
+        ];
+
+        // --- App State ---
+        const URGENT_DURATION_SEC = 60;
+        let lang = 'ar';
+        let studentName = '';
+        let checked = new Set();
+        let activeFilter = 'all';
+        let openCards = new Set();
+        let calMonth = 11, calYear = 2026, selectedCalId = null;
+        let urgentElapsed = 0;
+        let urgentLeft = URGENT_DURATION_SEC;
+        let urgentStarted = false, urgentDone = false, urgentTimer = null;
+
+        const t = k => (I18N[lang] && I18N[lang][k]) || I18N.ar[k] || k;
+        const pad = n => String(n).padStart(2, '0');
+        const isExpired = (exam, now = Date.now()) => now >= new Date(exam.dateStr).getTime();
+
+        function countdownParts(dateStr, now = Date.now()) {
+            const diff = new Date(dateStr).getTime() - now;
+            if (diff <= 0) return { expired: true, d: 0, h: 0, m: 0, s: 0 };
+            return {
+                expired: false,
+                d: Math.floor(diff / 86400000),
+                h: Math.floor((diff / 3600000) % 24),
+                m: Math.floor((diff / 60000) % 60),
+                s: Math.floor((diff / 1000) % 60)
+            };
+        }
+
+        function examStats(exam) {
+            let total = 0, done = 0;
+            exam.sections.forEach(s => s.items.forEach(it => { total++; if (checked.has(it.id)) done++; }));
+            return { total, done, pct: total ? Math.round((done / total) * 100) : 0 };
+        }
+
+        function loadAll() {
+            const savedLang = persistentStore.get(KEYS.lang);
+            lang = (savedLang === 'en' || savedLang === 'ar') ? savedLang : 'ar';
+            studentName = (persistentStore.get(KEYS.name) || '').trim();
+            try {
+                const raw = persistentStore.get(KEYS.checked);
+                if (raw) checked = new Set(JSON.parse(raw));
+            } catch (e) { checked = new Set(); }
+
+            const savedTriggered = persistentStore.get(KEYS.urgentTriggered) === '1';
+            const savedElapsed = parseInt(persistentStore.get(KEYS.urgentElapsed) || '0', 10);
+            if (savedTriggered || savedElapsed >= URGENT_DURATION_SEC) {
+                urgentElapsed = URGENT_DURATION_SEC;
+                urgentLeft = 0;
+                urgentDone = true;
+            } else if (!Number.isNaN(savedElapsed) && savedElapsed > 0) {
+                urgentElapsed = savedElapsed;
+                urgentLeft = Math.max(0, URGENT_DURATION_SEC - urgentElapsed);
+            } else {
+                urgentElapsed = 0;
+                urgentLeft = URGENT_DURATION_SEC;
+            }
+        }
+
+        function saveChecked() {
+            persistentStore.set(KEYS.checked, JSON.stringify(Array.from(checked)));
+        }
+
+        function updateStorageIndicatorUI() {
+            const diag = persistentStore.getDiagnostics();
+            const isPersistent = Boolean(diag.localStorage || diag.sessionStorage || diag.windowName);
+            const txtEl = document.getElementById('h-storage-text');
+            const dotEl = document.getElementById('h-storage-dot');
+            if (!txtEl || !dotEl) return;
+            if (isPersistent) {
+                txtEl.textContent = t('storageActive');
+                dotEl.className = 'w-1.5 h-1.5 rounded-full bg-emerald-500';
+            } else {
+                txtEl.textContent = t('storageFallback');
+                dotEl.className = 'w-1.5 h-1.5 rounded-full bg-amber-500';
+            }
+        }
+
+        function setLanguage(newLang) {
+            lang = newLang === 'en' ? 'en' : 'ar';
+            persistentStore.set(KEYS.lang, lang);
+            applyLang();
+            if (studentName) {
+                updateStats();
+                renderExams();
+                if (!document.getElementById('modal-calendar').classList.contains('hidden')) {
+                    renderCalendar();
+                    if (selectedCalId) renderCalDetail(selectedCalId);
+                }
+            }
+        }
+        function toggleLanguage() { setLanguage(lang === 'ar' ? 'en' : 'ar'); }
+
+        function applyLang() {
+            const isAr = lang === 'ar';
+            document.documentElement.lang = lang;
+            document.documentElement.dir = isAr ? 'rtl' : 'ltr';
+
+            const wAr = document.getElementById('w-lang-ar');
+            const wEn = document.getElementById('w-lang-en');
+            wAr.className = isAr ? 'px-4 py-1.5 rounded-xl text-xs font-extrabold transition-all bg-brand-500 text-white shadow-sm' : 'px-4 py-1.5 rounded-xl text-xs font-extrabold transition-all text-slate-600 hover:text-brand-600';
+            wEn.className = !isAr ? 'px-4 py-1.5 rounded-xl text-xs font-extrabold transition-all bg-brand-500 text-white shadow-sm' : 'px-4 py-1.5 rounded-xl text-xs font-extrabold transition-all text-slate-600 hover:text-brand-600';
+
+            document.getElementById('w-title').textContent = t('brand');
+            document.getElementById('w-subtitle').textContent = t('wSub');
+            document.getElementById('w-name-label').textContent = t('wNameLbl');
+            document.getElementById('w-name-input').placeholder = t('wNamePh');
+            document.getElementById('w-submit-btn').textContent = t('wSubmit');
+            document.getElementById('w-input-wrap').className = isAr ? 'text-right' : 'text-left';
+            document.getElementById('w-credit').textContent = t('credit');
+            document.getElementById('w-tg-btn').textContent = t('tgBtn');
+
+            document.getElementById('h-brand').textContent = t('brand');
+            document.getElementById('h-greeting-prefix').textContent = t('greeting');
+            document.getElementById('h-student-name').textContent = studentName || t('defStudent');
+            document.getElementById('h-edit-btn').title = t('editTip');
+            document.getElementById('h-backup-label').textContent = t('backupBtn');
+            document.getElementById('h-backup-label').parentElement.title = t('backupTip');
+            document.getElementById('h-cal-label').textContent = t('calLabel');
+            document.getElementById('h-lang-btn').textContent = t('langBtn');
+            updateStorageIndicatorUI();
+
+            document.getElementById('lbl-overall').textContent = t('overall');
+            document.getElementById('lbl-completed').textContent = t('completed');
+            document.getElementById('lbl-remaining').textContent = t('remaining');
+            document.getElementById('lbl-next-exam').textContent = t('nextExam');
+            document.getElementById('u-days').textContent = t('days');
+            document.getElementById('u-hours').textContent = t('hours');
+            document.getElementById('u-mins').textContent = t('mins');
+            document.getElementById('u-secs').textContent = t('secs');
+
+            document.getElementById('flt-all').textContent = t('fltAll');
+            document.getElementById('flt-theo').textContent = t('fltTheo');
+            document.getElementById('flt-prac').textContent = t('fltPrac');
+            document.getElementById('lbl-hint').textContent = t('hint');
+            document.getElementById('btn-reset').textContent = t('reset');
+
+            document.getElementById('f-credit').textContent = t('credit');
+            document.getElementById('f-tg-btn').textContent = t('tgBtn');
+
+            document.getElementById('cal-modal-title').textContent = t('calTitle');
+            document.getElementById('cal-modal-hint').textContent = t('calHint');
+            document.getElementById('cal-btn-dec').textContent = t('dec26');
+            document.getElementById('cal-btn-jan').textContent = t('jan27');
+            document.getElementById('cal-leg-theo').textContent = t('legTheo');
+            document.getElementById('cal-leg-prac').textContent = t('legPrac');
+            document.getElementById('cal-leg-today').textContent = t('legToday');
+            document.getElementById('cal-weekdays').innerHTML = t('weekdays').map(d => `<div>${d}</div>`).join('');
+
+            document.getElementById('urg-alert-title').textContent = t('urgTitle');
+            document.getElementById('urg-alert-sub').textContent = t('urgSub');
+            document.getElementById('urg-open-btn').textContent = t('urgOpen');
+            document.getElementById('urg-verse-badge').textContent = t('urgBadge');
+            document.getElementById('urg-close-btn').textContent = t('urgClose');
+            if (urgentDone) document.getElementById('h-urgent-timer').textContent = t('urgPillDone');
+
+            document.getElementById('en-title').textContent = t('enTitle');
+            document.getElementById('en-save').textContent = t('save');
+            document.getElementById('en-cancel').textContent = t('cancel');
+            document.getElementById('rst-title').textContent = t('rstTitle');
+            document.getElementById('rst-desc').textContent = t('rstDesc');
+            document.getElementById('rst-confirm').textContent = t('rstConfirm');
+            document.getElementById('rst-cancel').textContent = t('cancel');
+
+            document.getElementById('bk-title').textContent = t('bkTitle');
+            document.getElementById('bk-desc').textContent = t('bkDesc');
+            document.getElementById('bk-code-label').textContent = t('bkCodeLbl');
+            document.getElementById('bk-copy-btn').textContent = t('bkCopy');
+            document.getElementById('bk-restore-btn').textContent = t('bkRestore');
+        }
+
+        function bootScreen() {
+            const w = document.getElementById('view-welcome');
+            const app = document.getElementById('app-shell');
+            if (!studentName) {
+                w.classList.remove('hidden');
+                w.classList.add('flex');
+                app.classList.add('hidden');
+                app.classList.remove('flex');
+            } else {
+                w.classList.add('hidden');
+                w.classList.remove('flex');
+                app.classList.remove('hidden');
+                app.classList.add('flex');
+                document.getElementById('h-student-name').textContent = studentName;
+                updateStats();
+                renderExams();
+                startUrgentTimer();
+            }
+        }
+
+        // --- 1-Minute Urgent Message (Persistent Across Reloads) ---
+        function applyUrgentDoneVisuals() {
+            const pill = document.getElementById('h-urgent-pill');
+            const el = document.getElementById('h-urgent-timer');
+            pill.className = 'inline-flex items-center gap-1.5 bg-brand-50 hover:bg-brand-100 text-brand-700 border border-brand-200 font-extrabold text-xs px-3 py-2 rounded-xl transition-all active:scale-95 shadow-sm';
+            document.getElementById('h-urgent-ping').classList.add('hidden');
+            document.getElementById('h-urgent-dot').className = 'relative inline-flex rounded-full h-2 w-2 bg-brand-500';
+            el.textContent = t('urgPillDone');
+        }
+
+        function startUrgentTimer() {
+            const el = document.getElementById('h-urgent-timer');
+            if (urgentDone) {
+                applyUrgentDoneVisuals();
+                return;
+            }
+            el.textContent = `${pad(Math.floor(urgentLeft / 60))}:${pad(urgentLeft % 60)}`;
+            if (urgentStarted) return;
+            urgentStarted = true;
+
+            urgentTimer = setInterval(() => {
+                if (urgentDone) {
+                    clearInterval(urgentTimer);
+                    return;
+                }
+                urgentElapsed = Math.min(URGENT_DURATION_SEC, urgentElapsed + 1);
+                urgentLeft = Math.max(0, URGENT_DURATION_SEC - urgentElapsed);
+                persistentStore.set(KEYS.urgentElapsed, String(urgentElapsed));
+                el.textContent = `${pad(Math.floor(urgentLeft / 60))}:${pad(urgentLeft % 60)}`;
+
+                if (urgentLeft <= 0) {
+                    clearInterval(urgentTimer);
+                    urgentDone = true;
+                    persistentStore.set(KEYS.urgentTriggered, '1');
+                    applyUrgentDoneVisuals();
+                    openUrgentModal(false);
+                }
+            }, 1000);
+        }
+
+        function handleUrgentPillClick() {
+            openUrgentModal(urgentDone);
+        }
+
+        function openUrgentModal(directVerse) {
+            const m = document.getElementById('modal-urgent');
+            const s1 = document.getElementById('urgent-stage-1');
+            const s2 = document.getElementById('urgent-stage-2');
+            if (directVerse) {
+                setRandomVerse();
+                s1.classList.add('hidden');
+                s2.classList.remove('hidden');
+            } else {
+                s1.classList.remove('hidden');
+                s2.classList.add('hidden');
+            }
+            m.classList.remove('hidden');
+            m.classList.add('flex');
+        }
+
+        function revealVerseStage() {
+            setRandomVerse();
+            document.getElementById('urgent-stage-1').classList.add('hidden');
+            document.getElementById('urgent-stage-2').classList.remove('hidden');
+        }
+
+        function setRandomVerse() {
+            const v = QURAN_VERSES[Math.floor(Math.random() * QURAN_VERSES.length)];
+            document.getElementById('urg-verse-ar').textContent = v.ar;
+            const enEl = document.getElementById('urg-verse-en');
+            if (lang === 'en') {
+                enEl.textContent = v.en;
+                enEl.classList.remove('hidden');
+                document.getElementById('urg-verse-ref').textContent = v.refEn;
+            } else {
+                enEl.classList.add('hidden');
+                document.getElementById('urg-verse-ref').textContent = v.refAr;
+            }
+        }
+
+        function closeUrgentModal() {
+            const m = document.getElementById('modal-urgent');
+            m.classList.add('hidden');
+            m.classList.remove('flex');
+        }
+
+        // --- Stats & Countdowns ---
+        function updateStats() {
+            const now = Date.now();
+            let gTotal = 0, gDone = 0;
+            const upcoming = [];
+
+            EXAMS.forEach(e => {
+                const st = examStats(e);
+                gTotal += st.total;
+                gDone += st.done;
+                if (!isExpired(e, now)) upcoming.push(e);
+            });
+
+            upcoming.sort((a, b) => new Date(a.dateStr) - new Date(b.dateStr));
+            const pct = gTotal ? Math.round((gDone / gTotal) * 100) : 0;
+
+            document.getElementById('stat-percent').textContent = `${pct}%`;
+            document.getElementById('stat-fraction').textContent = `(${gDone} / ${gTotal})`;
+            document.getElementById('stat-bar').style.width = `${pct}%`;
+            document.getElementById('stat-ring-text').textContent = `${pct}%`;
+            document.getElementById('stat-ring').style.strokeDashoffset = 251.2 - (pct / 100) * 251.2;
+            document.getElementById('stat-completed').textContent = gDone;
+            document.getElementById('stat-remaining').textContent = gTotal - gDone;
+
+            if (upcoming.length) {
+                const nx = upcoming[0];
+                const cd = countdownParts(nx.dateStr, now);
+                document.getElementById('next-exam-title').textContent = lang === 'ar' ? `${nx.nameAr} (${nx.nameEn})` : nx.nameEn;
+                document.getElementById('next-exam-date').textContent = lang === 'ar' ? `${nx.dayAr} • ${t('at9am')}` : `${nx.dateStr.slice(0, 10)} • ${t('at9am')}`;
+                document.getElementById('next-exam-badge').textContent = nx.type === 'practical' ? t('fltPrac') : t('fltTheo');
+                document.getElementById('next-d').textContent = pad(cd.d);
+                document.getElementById('next-h').textContent = pad(cd.h);
+                document.getElementById('next-m').textContent = pad(cd.m);
+                document.getElementById('next-s').textContent = pad(cd.s);
+            } else {
+                document.getElementById('next-exam-title').textContent = t('allDone');
+                document.getElementById('next-exam-date').textContent = t('bestWishes');
+                document.getElementById('next-exam-badge').textContent = t('doneBadge');
+            }
+        }
+
+        function renderExams() {
+            const container = document.getElementById('exams-list');
+            const now = Date.now();
+            const isAr = lang === 'ar';
+
+            const list = EXAMS.filter(e => activeFilter === 'all' || e.type === activeFilter)
+                .sort((a, b) => {
+                    const ae = isExpired(a, now), be = isExpired(b, now);
+                    if (ae !== be) return ae ? 1 : -1;
+                    return new Date(a.dateStr) - new Date(b.dateStr);
+                });
+
+            container.innerHTML = list.map(e => {
+                const exp = isExpired(e, now);
+                const st = examStats(e);
+                const cd = countdownParts(e.dateStr, now);
+                const open = openCards.has(e.id);
+                const typeTxt = e.type === 'practical' ? t('fltPrac') : t('fltTheo');
+                const typeCls = e.type === 'practical'
+                    ? 'bg-orange-100 text-orange-800 border-orange-200'
+                    : 'bg-brand-50 text-brand-700 border-brand-200';
+                const cardCls = exp
+                    ? 'expired-card bg-slate-100 border-slate-200'
+                    : 'bg-white border-orange-100 hover:border-brand-300 shadow-sm hover:shadow-md';
+
+                return `
+                <article id="card-${e.id}" class="rounded-3xl border overflow-hidden transition-all duration-300 ${cardCls}">
+                    <button type="button" onclick="toggleCard('${e.id}')" class="w-full ${isAr ? 'text-right' : 'text-left'} p-4 sm:p-6 flex flex-col gap-3.5 focus:outline-none">
+                        <div class="flex flex-wrap items-start justify-between gap-3 w-full">
+                            <div class="space-y-1">
+                                <div class="flex flex-wrap items-center gap-2">
+                                    <h3 class="text-base sm:text-xl font-black text-slate-900">${isAr ? e.nameAr : e.nameEn}</h3>
+                                    ${isAr ? `<span class="text-xs font-semibold text-slate-400">(${e.nameEn})</span>` : ''}
+                                    <span class="text-[11px] font-extrabold px-2.5 py-0.5 rounded-full border ${typeCls}">${typeTxt}</span>
+                                    ${exp ? `<span class="text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-slate-300 text-slate-700">${t('expired')}</span>` : ''}
+                                </div>
+                                <p class="text-xs sm:text-sm font-medium text-slate-500">${isAr ? e.dayAr : e.dateStr.slice(0, 10)}</p>
+                            </div>
+                            <div class="flex items-center gap-2 shrink-0">
+                                ${exp ? `<div class="bg-slate-200 text-slate-600 text-xs font-bold px-3 py-1.5 rounded-xl">${t('expired')}</div>` : `
+                                    <div id="cd-${e.id}" class="flex items-center gap-1.5 text-center bg-brand-50 border border-brand-200/80 px-3 py-1.5 rounded-2xl">
+                                        <div><div class="text-xs sm:text-sm font-black text-brand-700 leading-none cd-d">${pad(cd.d)}</div><div class="text-[9px] font-bold text-brand-500">${t('dS')}</div></div>
+                                        <span class="text-brand-300 font-bold text-xs">:</span>
+                                        <div><div class="text-xs sm:text-sm font-black text-brand-700 leading-none cd-h">${pad(cd.h)}</div><div class="text-[9px] font-bold text-brand-500">${t('hS')}</div></div>
+                                        <span class="text-brand-300 font-bold text-xs">:</span>
+                                        <div><div class="text-xs sm:text-sm font-black text-brand-700 leading-none cd-m">${pad(cd.m)}</div><div class="text-[9px] font-bold text-brand-500">${t('mS')}</div></div>
+                                        <span class="text-brand-300 font-bold text-xs">:</span>
+                                        <div><div class="text-xs sm:text-sm font-black text-brand-700 leading-none cd-s">${pad(cd.s)}</div><div class="text-[9px] font-bold text-brand-500">${t('sS')}</div></div>
+                                    </div>
+                                `}
+                                <div class="w-8 h-8 rounded-full bg-orange-50 flex items-center justify-center text-brand-600 transition-transform duration-300 ${open ? 'rotate-180 bg-brand-100' : ''}">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" /></svg>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="w-full space-y-1.5">
+                            <div class="flex items-center justify-between text-xs font-bold">
+                                <span class="text-slate-600">${st.done} / ${st.total} ${t('completedRatio')}</span>
+                                <span class="${exp ? 'text-slate-500' : 'text-brand-600'}">${st.pct}%</span>
+                            </div>
+                            <div class="w-full h-2.5 bg-orange-50 rounded-full overflow-hidden">
+                                <div class="h-full rounded-full transition-all duration-500 ${exp ? 'bg-slate-400' : 'bg-gradient-to-l from-brand-600 to-brand-400'}" style="width:${st.pct}%"></div>
+                            </div>
+                        </div>
+                    </button>
+                    <div class="border-t border-orange-100 bg-orange-50/30 ${open ? 'block' : 'hidden'}">
+                        <div class="p-4 sm:p-6 space-y-5">
+                            ${exp ? `<div class="bg-slate-200 text-slate-700 text-xs sm:text-sm font-bold p-3 rounded-2xl">${t('expiredNote')}</div>` : ''}
+                            ${e.sections.map(sec => `
+                                <div class="space-y-2.5">
+                                    <h4 class="text-sm font-extrabold text-brand-700 flex items-center gap-2">
+                                        <span class="w-2 h-2 rounded-full bg-brand-500"></span>
+                                        <span>${sec.title}</span>
+                                    </h4>
+                                    <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+                                        ${sec.items.map(it => {
+                                            const chk = checked.has(it.id);
+                                            return `
+                                                <label class="flex items-start gap-3 p-3 rounded-2xl border transition-all ${chk ? 'bg-brand-50 border-brand-200 text-slate-500' : 'bg-white border-orange-100 text-slate-800 hover:border-brand-300'} ${exp ? 'cursor-not-allowed' : 'cursor-pointer'}">
+                                                    <input type="checkbox" class="mt-0.5 w-5 h-5 rounded-md accent-orange-500 shrink-0" ${chk ? 'checked' : ''} ${exp ? 'disabled' : ''} onchange="toggleCheck('${it.id}','${e.id}')" />
+                                                    <span class="text-xs sm:text-sm font-semibold leading-snug ${chk ? 'line-through decoration-brand-400/70' : ''}" dir="ltr">${it.label}</span>
+                                                </label>
+                                            `;
+                                        }).join('')}
+                                    </div>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                </article>`;
+            }).join('');
+        }
+
+        function toggleCard(id) {
+            if (openCards.has(id)) openCards.delete(id);
+            else openCards.add(id);
+            renderExams();
+        }
+
+        function toggleCheck(itemId, examId) {
+            const e = EXAMS.find(x => x.id === examId);
+            if (!e || isExpired(e)) return;
+            if (checked.has(itemId)) checked.delete(itemId);
+            else checked.add(itemId);
+            saveChecked();
+            updateStats();
+            renderExams();
+            if (selectedCalId === examId) renderCalDetail(examId);
+        }
+
+        // --- 3D Calendar Modal ---
+        function openCalendarModal() {
+            const m = document.getElementById('modal-calendar');
+            m.classList.remove('hidden');
+            m.classList.add('flex');
+            renderCalendar();
+        }
+        function closeCalendarModal() {
+            const m = document.getElementById('modal-calendar');
+            m.classList.add('hidden');
+            m.classList.remove('flex');
+        }
+        function switchCalMonth(m, y) {
+            calMonth = m; calYear = y;
+            const dBtn = document.getElementById('cal-btn-dec');
+            const jBtn = document.getElementById('cal-btn-jan');
+            dBtn.className = m === 11 ? 'tab-active px-3 py-1.5 rounded-lg text-xs font-extrabold transition-all' : 'text-slate-600 hover:text-brand-600 px-3 py-1.5 rounded-lg text-xs font-extrabold transition-all';
+            jBtn.className = m === 0 ? 'tab-active px-3 py-1.5 rounded-lg text-xs font-extrabold transition-all' : 'text-slate-600 hover:text-brand-600 px-3 py-1.5 rounded-lg text-xs font-extrabold transition-all';
+            renderCalendar();
+        }
+        function renderCalendar() {
+            document.getElementById('cal-month-heading').textContent = calMonth === 11 ? t('dec26') : t('jan27');
+            const firstDay = new Date(calYear, calMonth, 1).getDay();
+            const days = new Date(calYear, calMonth + 1, 0).getDate();
+            let html = '';
+            for (let i = 0; i < firstDay; i++) html += `<div class="h-12 sm:h-14 rounded-xl bg-orange-50/30"></div>`;
+            for (let d = 1; d <= days; d++) {
+                const key = `${calYear}-${pad(calMonth + 1)}-${pad(d)}`;
+                const exam = EXAMS.find(e => e.dateStr.startsWith(key));
+                const isToday = (calYear === 2026 && calMonth === 11 && d === 17);
+                if (exam) {
+                    const bg = exam.type === 'practical' ? 'bg-gradient-to-br from-orange-600 to-orange-800 text-white' : 'bg-gradient-to-br from-brand-500 to-brand-600 text-white';
+                    html += `<button type="button" onclick="renderCalDetail('${exam.id}')" class="cal-3d-cell cal-3d-exam ${bg} ${isExpired(exam) ? 'opacity-60 grayscale' : ''} h-12 sm:h-14 rounded-xl p-1 flex flex-col items-center justify-center cursor-pointer">
+                        <span class="text-xs sm:text-sm font-black leading-none">${d}</span>
+                        <span class="text-[8px] sm:text-[9px] font-bold mt-0.5 truncate w-full text-center opacity-95">${exam.nameEn.split(' ')[0]}</span>
+                    </button>`;
+                } else {
+                    html += `<div class="cal-3d-cell h-12 sm:h-14 rounded-xl flex flex-col items-center justify-center text-xs sm:text-sm font-bold ${isToday ? 'bg-brand-50 border-2 border-brand-500 text-brand-700' : 'bg-slate-50 border border-slate-100 text-slate-500'}">
+                        <span>${d}</span>${isToday ? `<span class="text-[8px] font-extrabold text-brand-600 leading-none">${t('todayShort')}</span>` : ''}
+                    </div>`;
+                }
+            }
+            document.getElementById('cal-days-grid').innerHTML = html;
+        }
+        function renderCalDetail(id) {
+            selectedCalId = id;
+            const e = EXAMS.find(x => x.id === id);
+            if (!e) return;
+            const st = examStats(e);
+            const cd = countdownParts(e.dateStr);
+            const isAr = lang === 'ar';
+            const card = document.getElementById('cal-detail-card');
+            card.classList.remove('cal-detail-pop'); void card.offsetWidth; card.classList.add('cal-detail-pop');
+            card.innerHTML = `
+                <div class="space-y-4 w-full">
+                    <div class="flex items-start justify-between gap-2">
+                        <div>
+                            <span class="inline-block text-[11px] font-extrabold px-2.5 py-0.5 rounded-full mb-1.5 ${e.type === 'practical' ? 'bg-orange-200 text-orange-900' : 'bg-brand-100 text-brand-700'}">${e.type === 'practical' ? t('fltPrac') : t('fltTheo')}</span>
+                            <h4 class="text-lg font-black text-slate-900">${isAr ? e.nameAr : e.nameEn}</h4>
+                            ${isAr ? `<p class="text-xs font-semibold text-slate-400">${e.nameEn}</p>` : ''}
+                        </div>
+                        <span class="text-[11px] font-bold text-slate-500 bg-white px-2.5 py-1 rounded-lg border border-orange-100">${isAr ? e.dayAr : e.dateStr.slice(0, 10)}</span>
+                    </div>
+                    <div class="p-3.5 rounded-2xl text-center ${cd.expired ? 'bg-slate-200 text-slate-600' : 'bg-white border border-brand-200 text-brand-700'}">
+                        ${cd.expired ? `<div class="text-sm font-black">${t('calExpired')}</div>` : `<div class="text-[11px] font-bold mb-1">${t('calTimeLeft')}</div><div class="text-base font-black">${cd.d} ${t('days')} • ${pad(cd.h)}:${pad(cd.m)}:${pad(cd.s)}</div>`}
+                    </div>
+                    <div class="space-y-1.5">
+                        <div class="flex justify-between text-xs font-bold"><span class="text-slate-600">${t('calProg')}</span><span class="text-brand-600">${st.pct}%</span></div>
+                        <div class="w-full h-2.5 bg-white rounded-full overflow-hidden border border-orange-100"><div class="h-full bg-gradient-to-l from-brand-600 to-brand-400" style="width:${st.pct}%"></div></div>
+                    </div>
+                    <button type="button" onclick="jumpToExam('${e.id}')" class="w-full bg-gradient-to-l from-brand-600 to-brand-500 hover:from-brand-700 hover:to-brand-600 text-white font-extrabold text-sm py-3 rounded-2xl shadow-md shadow-brand-500/20 transition-all">${t('calJump')}</button>
+                </div>`;
+        }
+        function jumpToExam(id) {
+            closeCalendarModal();
+            activeFilter = 'all';
+            document.querySelectorAll('.filter-btn').forEach(b => {
+                b.classList.toggle('tab-active', b.dataset.filter === 'all');
+                b.classList.toggle('text-slate-600', b.dataset.filter !== 'all');
+            });
+            openCards.add(id);
+            renderExams();
+            setTimeout(() => {
+                const el = document.getElementById(`card-${id}`);
+                if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }, 120);
+        }
+
+        // 3D board mouse tilt
+        const calBoard = document.getElementById('cal-3d-board');
+        calBoard.addEventListener('mousemove', (ev) => {
+            const r = calBoard.getBoundingClientRect();
+            const rx = ((ev.clientY - r.top) / r.height - 0.5) * -12;
+            const ry = ((ev.clientX - r.left) / r.width - 0.5) * 12;
+            calBoard.style.transform = `rotateX(${rx}deg) rotateY(${ry}deg)`;
+        });
+        calBoard.addEventListener('mouseleave', () => { calBoard.style.transform = 'rotateX(0deg) rotateY(0deg)'; });
+
+        // Modals
+        function openEditNameModal() {
+            document.getElementById('en-input').value = studentName;
+            const m = document.getElementById('modal-edit-name');
+            m.classList.remove('hidden'); m.classList.add('flex');
+        }
+        function closeEditNameModal() {
+            const m = document.getElementById('modal-edit-name');
+            m.classList.add('hidden'); m.classList.remove('flex');
+        }
+        function openResetModal() {
+            const m = document.getElementById('modal-reset');
+            m.classList.remove('hidden'); m.classList.add('flex');
+        }
+        function closeResetModal() {
+            const m = document.getElementById('modal-reset');
+            m.classList.add('hidden'); m.classList.remove('flex');
+        }
+        function confirmReset() {
+            checked.clear();
+            saveChecked();
+            updateStats();
+            renderExams();
+            closeResetModal();
+        }
+
+        // Backup & Restore Progress Code
+        function buildBackupPayload() {
+            return {
+                v: 3,
+                name: studentName,
+                lang: lang,
+                checked: Array.from(checked),
+                urgentElapsed: urgentElapsed,
+                urgentDone: urgentDone
+            };
+        }
+
+        function setBackupStatus(msg, isError = false) {
+            const s = document.getElementById('bk-status-msg');
+            s.textContent = msg;
+            s.className = isError ? 'text-[11px] font-extrabold text-red-600' : 'text-[11px] font-extrabold text-emerald-600';
+            s.classList.remove('hidden');
+        }
+
+        function openBackupModal() {
+            const textarea = document.getElementById('bk-code-textarea');
+            textarea.value = persistentStore.exportSnapshot(buildBackupPayload());
+            document.getElementById('bk-status-msg').classList.add('hidden');
+            const m = document.getElementById('modal-backup');
+            m.classList.remove('hidden'); m.classList.add('flex');
+        }
+
+        function closeBackupModal() {
+            const m = document.getElementById('modal-backup');
+            m.classList.add('hidden'); m.classList.remove('flex');
+        }
+
+        function copyBackupCode() {
+            const textarea = document.getElementById('bk-code-textarea');
+            const code = persistentStore.exportSnapshot(buildBackupPayload());
+            textarea.value = code;
+            try {
+                textarea.focus();
+                textarea.select();
+                document.execCommand('copy');
+                setBackupStatus(t('bkCopied'), false);
+            } catch (e) {
+                try {
+                    navigator.clipboard.writeText(code).then(() => setBackupStatus(t('bkCopied'), false));
+                } catch (e2) {}
+            }
+        }
+
+        function restoreFromBackupCode() {
+            const raw = document.getElementById('bk-code-textarea').value;
+            try {
+                const data = persistentStore.importSnapshot(raw);
+                if (!data) {
+                    setBackupStatus(t('bkInvalid'), true);
+                    return;
+                }
+                if (typeof data.name === 'string' && data.name.trim()) {
+                    studentName = data.name.trim();
+                    persistentStore.set(KEYS.name, studentName);
+                    document.getElementById('h-student-name').textContent = studentName;
+                }
+                if (data.lang === 'en' || data.lang === 'ar') {
+                    lang = data.lang;
+                    persistentStore.set(KEYS.lang, lang);
+                    applyLang();
+                }
+                if (Array.isArray(data.checked)) {
+                    checked = new Set(data.checked.filter(x => typeof x === 'string'));
+                    saveChecked();
+                }
+                if (typeof data.urgentElapsed === 'number') {
+                    urgentElapsed = Math.max(0, Math.min(URGENT_DURATION_SEC, Math.floor(data.urgentElapsed)));
+                    urgentLeft = Math.max(0, URGENT_DURATION_SEC - urgentElapsed);
+                    persistentStore.set(KEYS.urgentElapsed, String(urgentElapsed));
+                }
+                if (data.urgentDone === true || urgentElapsed >= URGENT_DURATION_SEC) {
+                    urgentDone = true;
+                    urgentLeft = 0;
+                    persistentStore.set(KEYS.urgentTriggered, '1');
+                    applyUrgentDoneVisuals();
+                }
+
+                updateStats();
+                renderExams();
+                setBackupStatus(t('bkRestored'), false);
+            } catch (e) {
+                setBackupStatus(t('bkInvalid'), true);
+            }
+        }
+
+        // Event Bindings
+        document.getElementById('welcome-form').addEventListener('submit', (ev) => {
+            ev.preventDefault();
+            const v = document.getElementById('w-name-input').value.trim();
+            if (!v) return;
+            studentName = v;
+            persistentStore.set(KEYS.name, studentName);
+            bootScreen();
+        });
+        document.getElementById('edit-name-form').addEventListener('submit', (ev) => {
+            ev.preventDefault();
+            const v = document.getElementById('en-input').value.trim();
+            if (!v) return;
+            studentName = v;
+            persistentStore.set(KEYS.name, studentName);
+            document.getElementById('h-student-name').textContent = studentName;
+            closeEditNameModal();
+        });
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.filter-btn').forEach(b => {
+                    b.classList.remove('tab-active');
+                    b.classList.add('text-slate-600', 'hover:bg-orange-50');
+                });
+                btn.classList.add('tab-active');
+                btn.classList.remove('text-slate-600', 'hover:bg-orange-50');
+                activeFilter = btn.dataset.filter;
+                renderExams();
+            });
+        });
+
+        // Live Ticker
+        let prevExpCount = -1;
+        function tick() {
+            const now = Date.now();
+            let expCount = 0;
+            EXAMS.forEach(e => {
+                const cd = countdownParts(e.dateStr, now);
+                if (cd.expired) expCount++;
+                const el = document.getElementById(`cd-${e.id}`);
+                if (el && !cd.expired) {
+                    el.querySelector('.cd-d').textContent = pad(cd.d);
+                    el.querySelector('.cd-h').textContent = pad(cd.h);
+                    el.querySelector('.cd-m').textContent = pad(cd.m);
+                    el.querySelector('.cd-s').textContent = pad(cd.s);
+                }
+            });
+            if (studentName) updateStats();
+            if (prevExpCount !== -1 && expCount !== prevExpCount) renderExams();
+            prevExpCount = expCount;
+        }
+
+        // Init
+        loadAll();
+        applyLang();
+        bootScreen();
+        tick();
+        setInterval(tick, 1000);
+    </script>
+</body>
+</html>
